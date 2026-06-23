@@ -1,1 +1,35 @@
-{"name":"skill-architect","type":"skill","version":"1.0.0","description":"Design, review and improve AI skills","tags":["meta","skills","architecture"],"targets":["claude","copilot","amp"],"license":"MIT"}
+{
+  "name": "skill-architect",
+  "type": "skill",
+  "version": "1.0.0",
+  "description": "Analyze, score, and improve AI skills using a structured quality framework.",
+  "tags": [
+    "skill",
+    "architecture",
+    "evaluation",
+    "quality",
+    "review",
+    "ai-agents"
+  ],
+  "targets": [
+    "claude",
+    "copilot",
+    "amp"
+  ],
+  "license": "MIT",
+  "framework": "framework/scoring-rubric.md",
+  "inputs": [
+    "SKILL.md",
+    "manifest.json",
+    "supporting files",
+    "examples"
+  ],
+  "outputs": [
+    "skill score",
+    "category breakdown",
+    "strengths",
+    "issues",
+    "recommendations",
+    "production readiness"
+  ]
+}
