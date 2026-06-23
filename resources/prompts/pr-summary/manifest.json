@@ -1,0 +1,10 @@
+{
+  "name": "pr-summary",
+  "type": "prompt",
+  "version": "1.0.0",
+  "description": "Generates a structured pull request summary from a git diff or list of changed files.",
+  "tags": ["git", "pull-request", "summary", "documentation"],
+  "license": "MIT",
+  "targets": ["copilot", "claude", "amp"],
+  "updatedAt": "2026-06-22T00:00:00Z"
+}

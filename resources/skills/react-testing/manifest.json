@@ -1,0 +1,11 @@
+{
+  "name": "react-testing",
+  "type": "skill",
+  "version": "1.0.0",
+  "description": "Conventions for testing React components with Vitest and React Testing Library.",
+  "tags": ["react", "testing", "vitest", "rtl", "frontend"],
+  "license": "MIT",
+  "targets": ["copilot", "claude", "amp"],
+  "summary": "Covers component testing patterns, query priorities, async utilities, mocking, and accessibility assertions.",
+  "updatedAt": "2026-06-22T00:00:00Z"
+}

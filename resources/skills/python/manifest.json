@@ -1,0 +1,11 @@
+{
+  "name": "python",
+  "type": "skill",
+  "version": "1.0.0",
+  "description": "Python coding conventions, tooling guidance, and workflow best practices.",
+  "tags": ["python", "lint", "testing", "formatting", "typing"],
+  "license": "MIT",
+  "targets": ["copilot", "claude", "amp"],
+  "summary": "Covers Python style (PEP 8), type hints, pytest conventions, linting with ruff, and package management with uv/pip.",
+  "updatedAt": "2026-06-22T00:00:00Z"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "python-style",
+  "type": "instruction",
+  "version": "1.0.0",
+  "description": "Python style rules to apply consistently across all files in this repository.",
+  "tags": ["python", "style", "pep8", "ruff"],
+  "license": "MIT",
+  "targets": ["copilot", "claude", "amp"],
+  "updatedAt": "2026-06-22T00:00:00Z"
+}

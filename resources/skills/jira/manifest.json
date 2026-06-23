@@ -1,0 +1,11 @@
+{
+  "name": "jira",
+  "type": "skill",
+  "version": "1.0.0",
+  "description": "Guidance for creating, updating, and linking Jira issues, epics, and sprints via AI assistants.",
+  "tags": ["jira", "project-management", "tickets", "agile", "scrum"],
+  "license": "MIT",
+  "targets": ["copilot", "claude", "amp"],
+  "summary": "Covers Jira issue types, field conventions, JQL queries, sprint management, and linking patterns.",
+  "updatedAt": "2026-06-22T00:00:00Z"
+}

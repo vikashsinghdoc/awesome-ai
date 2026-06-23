@@ -1,0 +1,10 @@
+{
+  "name": "typescript",
+  "type": "instruction",
+  "version": "1.0.0",
+  "description": "TypeScript coding standards, strict mode expectations, and type system best practices.",
+  "tags": ["typescript", "types", "strict", "frontend", "backend"],
+  "license": "MIT",
+  "targets": ["copilot", "claude", "amp"],
+  "updatedAt": "2026-06-22T00:00:00Z"
+}

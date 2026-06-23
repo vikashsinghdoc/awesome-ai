@@ -1,0 +1,11 @@
+{
+  "name": "code-reviewer",
+  "type": "agent",
+  "version": "1.0.0",
+  "description": "An AI agent that performs structured code reviews focusing on correctness, security, and maintainability.",
+  "tags": ["code-review", "security", "quality", "pull-request"],
+  "license": "MIT",
+  "targets": ["copilot", "claude", "amp"],
+  "summary": "Reviews diffs or files for bugs, security issues, test coverage gaps, and style inconsistencies.",
+  "updatedAt": "2026-06-22T00:00:00Z"
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "name": "code-reviewer",
+    "type": "agent",
+    "version": "1.0.0",
+    "description": "An AI agent that performs structured code reviews focusing on correctness, security, and maintainability.",
+    "tags": [
+      "code-review",
+      "security",
+      "quality",
+      "pull-request"
+    ],
+    "targets": [
+      "copilot",
+      "claude",
+      "amp"
+    ],
+    "license": "MIT",
+    "path": "resources/agents/code-reviewer/AGENT.md"
+  },
+  {
+    "name": "python-style",
+    "type": "instruction",
+    "version": "1.0.0",
+    "description": "Python style rules to apply consistently across all files in this repository.",
+    "tags": [
+      "python",
+      "style",
+      "pep8",
+      "ruff"
+    ],
+    "targets": [
+      "copilot",
+      "claude",
+      "amp"
+    ],
+    "license": "MIT",
+    "path": "resources/instructions/python-style/INSTRUCTIONS.md"
+  },
+  {
+    "name": "typescript",
+    "type": "instruction",
+    "version": "1.0.0",
+    "description": "TypeScript coding standards, strict mode expectations, and type system best practices.",
+    "tags": [
+      "typescript",
+      "types",
+      "strict",
+      "frontend",
+      "backend"
+    ],
+    "targets": [
+      "copilot",
+      "claude",
+      "amp"
+    ],
+    "license": "MIT",
+    "path": "resources/instructions/typescript/INSTRUCTIONS.md"
+  },
+  {
+    "name": "pr-summary",
+    "type": "prompt",
+    "version": "1.0.0",
+    "description": "Generates a structured pull request summary from a git diff or list of changed files.",
+    "tags": [
+      "git",
+      "pull-request",
+      "summary",
+      "documentation"
+    ],
+    "targets": [
+      "copilot",
+      "claude",
+      "amp"
+    ],
+    "license": "MIT",
+    "path": "resources/prompts/pr-summary/PROMPT.md"
+  },
+  {
+    "name": "jira",
+    "type": "skill",
+    "version": "1.0.0",
+    "description": "Guidance for creating, updating, and linking Jira issues, epics, and sprints via AI assistants.",
+    "tags": [
+      "jira",
+      "project-management",
+      "tickets",
+      "agile",
+      "scrum"
+    ],
+    "targets": [
+      "copilot",
+      "claude",
+      "amp"
+    ],
+    "license": "MIT",
+    "path": "resources/skills/jira/SKILL.md"
+  },
+  {
+    "name": "python",
+    "type": "skill",
+    "version": "1.0.0",
+    "description": "Python coding conventions, tooling guidance, and workflow best practices.",
+    "tags": [
+      "python",
+      "lint",
+      "testing",
+      "formatting",
+      "typing"
+    ],
+    "targets": [
+      "copilot",
+      "claude",
+      "amp"
+    ],
+    "license": "MIT",
+    "path": "resources/skills/python/SKILL.md"
+  },
+  {
+    "name": "react-testing",
+    "type": "skill",
+    "version": "1.0.0",
+    "description": "Conventions for testing React components with Vitest and React Testing Library.",
+    "tags": [
+      "react",
+      "testing",
+      "vitest",
+      "rtl",
+      "frontend"
+    ],
+    "targets": [
+      "copilot",
+      "claude",
+      "amp"
+    ],
+    "license": "MIT",
+    "path": "resources/skills/react-testing/SKILL.md"
+  },
+  {
+    "name": "skill-architect",
+    "type": "skill",
+    "version": "1.0.0",
+    "description": "Design, review and improve AI skills",
+    "tags": [
+      "meta",
+      "skills",
+      "architecture"
+    ],
+    "targets": [
+      "claude",
+      "copilot",
+      "amp"
+    ],
+    "license": "MIT",
+    "path": "resources/skills/skill-architect/SKILL.md"
+  }
+]
