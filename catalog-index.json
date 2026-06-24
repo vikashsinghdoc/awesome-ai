@@ -19,6 +19,28 @@
     "path": "resources/agents/code-reviewer/AGENT.md"
   },
   {
+    "name": "playwright-developer",
+    "type": "agent",
+    "version": "1.0.0",
+    "description": "Automates UI, API, or combined test scenarios using Playwright MCP — writes, runs, and self-heals tests up to 3 attempts.",
+    "tags": [
+      "playwright",
+      "testing",
+      "automation",
+      "ui",
+      "api",
+      "e2e",
+      "self-healing"
+    ],
+    "targets": [
+      "copilot",
+      "claude",
+      "amp"
+    ],
+    "license": "MIT",
+    "path": "resources/agents/playwright-developer/AGENT.md"
+  },
+  {
     "name": "python-style",
     "type": "instruction",
     "version": "1.0.0",
@@ -140,11 +162,14 @@
     "name": "skill-architect",
     "type": "skill",
     "version": "1.0.0",
-    "description": "Design, review and improve AI skills",
+    "description": "Analyze, score, and improve AI skills using a structured quality framework.",
     "tags": [
-      "meta",
-      "skills",
-      "architecture"
+      "skill",
+      "architecture",
+      "evaluation",
+      "quality",
+      "review",
+      "ai-agents"
     ],
     "targets": [
       "claude",
