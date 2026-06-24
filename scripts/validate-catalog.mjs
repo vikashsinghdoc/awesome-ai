@@ -9,7 +9,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
-const CATALOGUE_DIR = path.join(REPO_ROOT, 'catalogue');
+const CATALOGUE_DIR = path.join(REPO_ROOT, 'resources');
 
 const REQUIRED_FIELDS = ['name', 'type', 'version', 'description', 'tags', 'license'];
 const VALID_TYPES = ['skill', 'agent', 'instruction', 'prompt', 'tool'];
@@ -39,57 +39,60 @@ async function findManifests(dir) {
 
 async function validate() {
   const manifestPaths = (await findManifests(CATALOGUE_DIR)).sort();
-  let errorCount = 0;
+  let totalErrors = 0;
 
   for (const manifestPath of manifestPaths) {
     const rel = path.relative(REPO_ROOT, manifestPath);
+    let manifestErrors = 0;
     let manifest;
 
+    // JSON parse check
     try {
       manifest = JSON.parse(await readFile(manifestPath, 'utf-8'));
     } catch (e) {
       console.error(`✖ ${rel}: JSON parse error — ${e.message}`);
-      errorCount++; continue;
+      totalErrors++;
+      continue;
     }
 
     // Required fields
     for (const field of REQUIRED_FIELDS) {
       if (!manifest[field]) {
         console.error(`✖ ${rel}: missing required field "${field}"`);
-        errorCount++;
+        manifestErrors++;
       }
     }
 
     // Type
     if (manifest.type && !VALID_TYPES.includes(manifest.type)) {
       console.error(`✖ ${rel}: invalid type "${manifest.type}" (must be one of: ${VALID_TYPES.join(', ')})`);
-      errorCount++;
+      manifestErrors++;
     }
 
     // Name format
     if (manifest.name && !/^[a-z][a-z0-9-]*$/.test(manifest.name)) {
       console.error(`✖ ${rel}: name "${manifest.name}" must be lowercase kebab-case`);
-      errorCount++;
+      manifestErrors++;
     }
 
     // Version semver
     if (manifest.version && !/^\d+\.\d+\.\d+$/.test(manifest.version)) {
       console.error(`✖ ${rel}: version "${manifest.version}" must be semver (e.g. 1.0.0)`);
-      errorCount++;
+      manifestErrors++;
     }
 
     // Description length
     if (manifest.description && manifest.description.length > 160) {
-      console.error(`✖ ${rel}: description exceeds 160 characters`);
-      errorCount++;
+      console.error(`✖ ${rel}: description exceeds 160 characters (${manifest.description.length} chars)`);
+      manifestErrors++;
     }
 
-    // Tags lowercase
+    // Tags lowercase kebab-case
     if (manifest.tags) {
       for (const tag of manifest.tags) {
         if (!/^[a-z][a-z0-9-]*$/.test(tag)) {
           console.error(`✖ ${rel}: tag "${tag}" must be lowercase kebab-case`);
-          errorCount++;
+          manifestErrors++;
         }
       }
     }
@@ -99,7 +102,7 @@ async function validate() {
       for (const t of manifest.targets) {
         if (!VALID_TARGETS.includes(t)) {
           console.error(`✖ ${rel}: unknown target "${t}" (must be one of: ${VALID_TARGETS.join(', ')})`);
-          errorCount++;
+          manifestErrors++;
         }
       }
     }
@@ -109,21 +112,25 @@ async function validate() {
       const entryPath = path.join(path.dirname(manifestPath), ENTRY_FILES[manifest.type]);
       if (!await fileExists(entryPath)) {
         console.error(`✖ ${rel}: entry file "${ENTRY_FILES[manifest.type]}" not found`);
-        errorCount++;
-        continue;
+        manifestErrors++;
       }
     }
 
-    if (errorCount === 0) {
+    // Per-manifest result
+    if (manifestErrors === 0) {
       console.log(`✔ ${rel}`);
     }
+
+    totalErrors += manifestErrors;
   }
 
-  if (errorCount > 0) {
-    console.error(`\n✖ Validation failed with ${errorCount} error(s).\n`);
+  // Summary
+  console.log('');
+  if (totalErrors > 0) {
+    console.error(`✖ Validation failed with ${totalErrors} error(s).\n`);
     process.exit(1);
   } else {
-    console.log(`\n✅ All ${manifestPaths.length} manifests valid.\n`);
+    console.log(`✅ All ${manifestPaths.length} manifests valid.\n`);
   }
 }
 

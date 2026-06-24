@@ -2,7 +2,7 @@
   "name": "playwright-developer",
   "type": "agent",
   "version": "1.0.0",
-  "description": "Automates UI, API, or combined test scenarios using Playwright by exploring the live app, writing tests, running them, and self-healing failures up to 3 attempts.",
+  "description": "Automates UI, API, or combined test scenarios using Playwright MCP — writes, runs, and self-heals tests up to 3 attempts.",
   "tags": ["playwright", "testing", "automation", "ui", "api", "e2e", "self-healing"],
   "license": "MIT",
   "targets": ["copilot", "claude", "amp"],
